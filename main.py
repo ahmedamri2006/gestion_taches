@@ -5,6 +5,8 @@ while True:
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
+    print("4. Modifier une tâche")
+    print("5. Supprimer une tâche")
     print("0. Quitter")
 
     choix = input("Votre choix : ")
@@ -44,6 +46,46 @@ while True:
                         trouve=True
                 if trouve==False:
                     print("there nothing")
+        case "4":
+            print("Modifier une tâche")
+            if not taches:
+                print("aucune tache a modifier")
+            else:
+                for i in range(len(taches)):
+                    print(i+1, "-", taches[i])
+                try:
+                    num = int(input("numero de la tache : "))
+                    if 1 <= num <= len(taches):
+                        nouveau = input("nouveau titre : ").strip()
+                        if nouveau == "":
+                            print("le titre ne peut pas etre vide")
+                        else:
+                            taches[num-1] = nouveau
+                            print("tache modifiee")
+                    else:
+                        print("numero inexistant")
+                except ValueError:
+                    print("veuillez entrer un nombre")
+        case "5":
+            print("Supprimer une tâche")
+            if not taches:
+                print("aucune tache a supprimer")
+            else:
+                for i in range(len(taches)):
+                    print(i+1, "-", taches[i])
+                try:
+                    num = int(input("numero de la tache : "))
+                    if 1 <= num <= len(taches):
+                        conf = input("confirmer la suppression (o/n) : ").strip().lower()
+                        if conf == "o":
+                            taches.pop(num-1)
+                            print("tache supprimee")
+                        else:
+                            print("suppression annulee")
+                    else:
+                        print("numero inexistant")
+                except ValueError:
+                    print("veuillez entrer un nombre")
         case "0":
             print("Au revoir !")
             break
