@@ -1,4 +1,5 @@
 taches = []
+etats = []
 
 while True:
     print("=== GESTION DES TACHES ===")
@@ -7,6 +8,7 @@ while True:
     print("3. Rechercher une tâche")
     print("4. Modifier une tâche")
     print("5. Supprimer une tâche")
+    print("6. Marquer une tâche comme terminée")
     print("0. Quitter")
 
     choix = input("Votre choix : ")
@@ -82,6 +84,22 @@ while True:
                             print("tache supprimee")
                         else:
                             print("suppression annulee")
+                    else:
+                        print("numero inexistant")
+                except ValueError:
+                    print("veuillez entrer un nombre")
+        case "6":
+            print("Marquer une tâche comme terminée")
+            if not taches:
+                print("aucune tache")
+            else:
+                for i in range(len(taches)):
+                    print(i+1, "-", taches[i], "[", etats[i], "]")
+                try:
+                    num = int(input("numero de la tache : "))
+                    if 1 <= num <= len(taches):
+                        etats[num-1] = "Terminée"
+                        print("tache terminee")
                     else:
                         print("numero inexistant")
                 except ValueError:
